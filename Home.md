@@ -8,7 +8,7 @@ The etl-tooling submodule needs to be added, which will immediately clone the co
 
 1.  Add the submodule:
     ```sh
-    git submodule add git@github.com:cwts-ict/etl-tooling.git etl-tooling
+    git submodule add git@github.com:CWTSLeiden/CWTS-ETL-tooling.git etl-tooling
     ```
 1.  Commit the submodule:
     ```sh
@@ -21,7 +21,7 @@ When cloning a repository, the submodule reference will be cloned, but not the c
 
 1.  Clone the pipeline repository:
     ```sh
-    git clone git@github.com:cwts-ict/$pipeline.git
+    git clone git@github.com:CWTSLeiden/$pipeline.git
     ```
 1.  Register the submodule:
     ```sh
@@ -73,6 +73,26 @@ To make changes to the etl-tooling it is recommended to make the changes in the 
     # in etl-tooling repository
     git submodule update --remote etl-tooling
     git commit -m "update etl-tooling"
+    ```
+
+## Change the remote url of the etl-tooling repository
+
+To change the upstream url of the etl-tooling submodule in a pipeline edit the `.gitmodules` file in the pipeline repository, synchronize and then update the submodule.
+
+1.  Update the `url` field in the `.gitmodules` file in the root of the pipeline repository. If the main branch has a different name than the original branch it is necessary to add the `branch = ` directive. 
+    ```conf
+    [submodule "etl-tooling"]
+        path = etl-tooling
+        url = git@github.com:CWTSLeiden/CWTS-ETL-tooling.git
+        branch = main
+    ```
+1.  Synchronize the submodule so that it is tracking the new url (and branch).
+    ```sh
+    git submodule synchronize etl-tooling
+    ```
+1.  Update the submodule to pull in the new upstream version.
+    ```sh
+    git submodule update --remote
     ```
 
 ### *NOT RECOMMENDED!* Make changes to the etl-tooling submodule
