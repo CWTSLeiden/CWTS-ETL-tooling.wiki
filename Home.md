@@ -88,7 +88,7 @@ To change the upstream url of the etl-tooling submodule in a pipeline edit the `
     ```
 1.  Synchronize the submodule so that it is tracking the new url (and branch).
     ```sh
-    git submodule synchronize etl-tooling
+    git submodule sync etl-tooling
     ```
 1.  Update the submodule to pull in the new upstream version.
     ```sh
