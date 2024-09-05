@@ -2,6 +2,24 @@
 
 The [etl-tooling repository](../) is meant to be used as a 'submodule' of a pipeline repository, situated at the root of the repository. When initialized and updated, in the file-system the submodule looks like a generic subfolder called 'etl-tooling' containing all the files from the repository. To git the submodule is merely a reference to a specific commit of the etl-tooling repository.
 
+Submodules are generally normal repositories. Git has some specific commands for submodules using the `git submodule <command> <submodule>` command, but normal git commands work in the submodule as well. For instance, these commands are all equivalent:
+
+```sh
+# Update the submodule to the latest version using the submodule command
+git submodule update --remote etl-tooling
+
+# Change directory to etl-tooling and checkout the latest version
+cd etl-tooling            # Change to etl-tooling directory
+git checkout origin/main  # Checkout the main branch from the remote
+cd -                      # Change back to the previous directory
+
+# Checkout the latest version without changing directory
+#   git -C <path> means: execute git in <path> instead of current directory
+git -C etl-tooling checkout origin/main
+``` 
+
+Keep in mind that submodules are generally in a detached HEAD state, so commands like `git pull` and `git push` may not work as expected.
+
 ## Add etl-tooling submodule to existing pipeline
 
 The etl-tooling submodule needs to be added, which will immediately clone the contents of the module. To add the changes, it needs to be committed to the pipeline repository. The commit will cover only the reference to the etl-tooling repository, not the contents.
@@ -58,6 +76,19 @@ To bring the etl-tooling submodule of a pipeline up-to-date, update and commit t
     git commit -m "update etl-tooling"
     ```
 
+## Update the etl-tooling submodule of a pipeline to a specific version.
+
+To bring the etl-tooling submodule of a pipeline to a specific version, checkout a branch, tag or commit and commit the submodule.
+
+1.  Update the etl-tooling submodule
+    ```sh
+    git -C etl-tooling checkout vX.X.X  # branch, tag or commit
+    ```
+1.  Commit the new etl-tooling submodule version
+    ```sh
+    git commit -m "update etl-tooling to vX.X.X"
+    ```
+
 ## Make changes to the etl-tooling repository
 
 To make changes to the etl-tooling it is recommended to make the changes in the etl-tooling repository (not in the etl-tooling submodule of a pipeline repository), commit those changes and then update the submodule in the pipeline repository.
@@ -94,6 +125,11 @@ To change the upstream url of the etl-tooling submodule in a pipeline edit the `
     ```sh
     git submodule update --remote
     ```
+1.  It may be beneficial to remove branches and tags from the old repository that are still on your machine.
+    ```sh
+    git -C etl-tooling fetch --prune --prune-tags
+    git -C etl-tooling tag -d vX.X.X  # in case of conflicting tags
+    ```
 
 ### *NOT RECOMMENDED!* Make changes to the etl-tooling submodule
 
@@ -103,15 +139,13 @@ When working in a pipeline repository, you can edit the files of the submodule a
     ```sh
     # in pipeline repository root
     # make edits to etl-tooling/$file
-    cd etl-tooling
-    git add $file
-    git commit -m "update $file"
+    git -C etl-tooling add $file
+    git -C etl-tooling commit -m "update $file"
     ```
 1.  Push changes to etl-tooling repository. (note that we are working with HEAD detached)
     ```sh
     # in pipeline repository root
-    cd etl-tooling
-    git push origin master
+    git -C etl-tooling push origin master
     ```
 1.  Update etl-tooling submodule changes in pipeline repository
     ```sh
