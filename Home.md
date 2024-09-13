@@ -63,6 +63,21 @@ When another user updates the repository of a pipeline which includes a commit t
     git submodule update
     ```
 
+### Update the etl-tooling to the pipeline version when the etl-tooling remote URL has changed.
+
+Github Desktop might give an error when checking out a version of the repository when the etl-tooling remote URL has changed. To fix this, use the `git` utility in powershell or cmd.
+
+1.  Update the pipeline repository
+    ```sh
+    git fetch origin
+    git switch <branch>
+    ```
+1.  Update the etl-tooling submodule
+    ```sh
+    git submodule sync
+    git submodule update
+    ```
+
 ## Update the etl-tooling submodule of a pipeline to the latest version.
 
 To bring the etl-tooling submodule of a pipeline up-to-date, update and commit the submodule.
